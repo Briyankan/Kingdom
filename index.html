@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Couple Kingdom Adventure 💕</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating background hearts -->
+  <div class="bg-hearts" aria-hidden="true">
+    <span>💖</span><span>💕</span><span>💗</span><span>💞</span>
+    <span>✨</span><span>🌸</span><span>💝</span><span>💘</span>
+  </div>
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="start-screen" class="screen active">
+    <div class="card glass start-card">
+      <div class="logo">
+        <div class="logo-emoji">🏰💕</div>
+        <h1>Couple Kingdom</h1>
+        <p class="tagline">Build your love story, together</p>
+      </div>
+
+      <div class="input-group">
+        <label>Couple Name</label>
+        <input type="text" id="couple-name" placeholder="e.g. The Lovebirds" maxlength="20" />
+      </div>
+      <div class="input-group">
+        <label>Player 1 Name</label>
+        <input type="text" id="player1-name" placeholder="Your name" maxlength="15" />
+      </div>
+      <div class="input-group">
+        <label>Player 2 Name</label>
+        <input type="text" id="player2-name" placeholder="Partner's name" maxlength="15" />
+      </div>
+
+      <button class="btn btn-primary" id="start-btn">Start Adventure ✨</button>
+      <button class="btn btn-ghost" id="continue-btn" style="display:none">Continue Saved Game 🎮</button>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section id="dashboard" class="screen">
+    <header class="topbar glass">
+      <div class="couple-info">
+        <div class="couple-name" id="display-couple-name">Couple</div>
+        <div class="player-names">
+          <span id="display-p1">P1</span> 💞 <span id="display-p2">P2</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="open-settings" title="Settings">⚙️</button>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card glass">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-label">Level</div>
+        <div class="stat-value" id="stat-level">1</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-icon">💖</div>
+        <div class="stat-label">Hearts</div>
+        <div class="stat-value" id="stat-hearts">0</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-icon">🪙</div>
+        <div class="stat-label">Coins</div>
+        <div class="stat-value" id="stat-coins">0</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-label">Streak</div>
+        <div class="stat-value" id="stat-streak">0</div>
+      </div>
+    </div>
+
+    <div class="xp-card glass">
+      <div class="xp-header">
+        <span>XP Progress</span>
+        <span id="xp-text">0 / 100</span>
+      </div>
+      <div class="xp-bar">
+        <div class="xp-fill" id="xp-fill"></div>
+      </div>
+    </div>
+
+    <!-- Kingdom Preview -->
+    <div class="kingdom-card glass">
+      <h3>Your Kingdom 🏰</h3>
+      <div class="kingdom-scene" id="kingdom-scene">
+        <!-- Items rendered by JS -->
+      </div>
+      <button class="btn btn-secondary small" id="open-kingdom">Manage Kingdom 🏗️</button>
+    </div>
+
+    <!-- Daily Challenge -->
+    <div class="challenge-card glass">
+      <div class="challenge-head">
+        <h3>Daily Challenge 🌟</h3>
+        <span class="reward-tag" id="challenge-reward">+20 XP</span>
+      </div>
+      <p id="challenge-text">Loading...</p>
+      <button class="btn btn-primary small" id="complete-challenge">Complete ✓</button>
+    </div>
+
+    <!-- Game Modes -->
+    <div class="modes-grid">
+      <button class="mode-card glass" data-mode="know">
+        <div class="mode-emoji">🧠</div>
+        <div class="mode-title">Know Your Partner</div>
+        <div class="mode-desc">Guess what they'd say</div>
+      </button>
+      <button class="mode-card glass" data-mode="truth">
+        <div class="mode-emoji">🎴</div>
+        <div class="mode-title">Truth or Dare</div>
+        <div class="mode-desc">Cute, funny, romantic</div>
+      </button>
+      <button class="mode-card glass" data-mode="guess">
+        <div class="mode-emoji">💭</div>
+        <div class="mode-title">Guess My Answer</div>
+        <div class="mode-desc">Same question, both answer</div>
+      </button>
+      <button class="mode-card glass" data-mode="shop">
+        <div class="mode-emoji">🛍️</div>
+        <div class="mode-title">Shop</div>
+        <div class="mode-desc">Themes & decorations</div>
+      </button>
+      <button class="mode-card glass" data-mode="achievements">
+        <div class="mode-emoji">🏆</div>
+        <div class="mode-title">Achievements</div>
+        <div class="mode-desc">Earn cute badges</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ KNOW YOUR PARTNER ============ -->
+  <section id="know-screen" class="screen">
+    <header class="screen-header glass">
+      <button class="icon-btn back-btn" data-back>←</button>
+      <h2>Know Your Partner</h2>
+      <div class="spacer"></div>
+    </header>
+
+    <div class="game-area">
+      <!-- Step 1: Pick who answers -->
+      <div class="card glass" id="know-step1">
+        <h3>Who answers first?</h3>
+        <div class="player-pick">
+          <button class="player-btn" data-answerer="1">
+            <div class="player-emoji">👤</div>
+            <div id="know-p1-name">Player 1</div>
+          </button>
+          <button class="player-btn" data-answerer="2">
+            <div class="player-emoji">👤</div>
+            <div id="know-p2-name">Player 2</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Answerer answers secretly -->
+      <div class="card glass" id="know-step2" style="display:none">
+        <div class="step-label"><span id="know-answerer-name">Player</span>, answer secretly 🤫</div>
+        <p class="question-text" id="know-question"></p>
+        <textarea id="know-answer" placeholder="Type your honest answer..." maxlength="120"></textarea>
+        <button class="btn btn-primary" id="know-submit-answer">Submit Secretly 🔒</button>
+      </div>
+
+      <!-- Step 3: Other guesses -->
+      <div class="card glass" id="know-step3" style="display:none">
+        <div class="step-label"><span id="know-guesser-name">Partner</span>, guess their answer 🔮</div>
+        <p class="question-text" id="know-question2"></p>
+        <textarea id="know-guess" placeholder="What do you think they said?" maxlength="120"></textarea>
+        <button class="btn btn-primary" id="know-submit-guess">Reveal Match ✨</button>
+      </div>
+
+      <!-- Step 4: Compare -->
+      <div class="card glass" id="know-step4" style="display:none">
+        <h3>The Results 💞</h3>
+        <div class="result-block">
+          <div class="result-label">Their answer:</div>
+          <div class="result-text" id="know-result-answer"></div>
+        </div>
+        <div class="result-block">
+          <div class="result-label">Your guess:</div>
+          <div class="result-text" id="know-result-guess"></div>
+        </div>
+        <div class="match-result" id="know-match-result"></div>
+        <div class="rewards-row" id="know-rewards"></div>
+        <div class="action-row">
+          <button class="btn btn-secondary" id="know-next">Next Question 🔄</button>
+          <button class="btn btn-ghost" data-back>Done</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUTH OR DARE ============ -->
+  <section id="truth-screen" class="screen">
+    <header class="screen-header glass">
+      <button class="icon-btn back-btn" data-back>←</button>
+      <h2>Truth or Dare</h2>
+      <div class="spacer"></div>
+    </header>
+
+    <div class="game-area">
+      <div class="category-row">
+        <button class="cat-btn active" data-cat="all">All</button>
+        <button class="cat-btn" data-cat="cute">Cute 🌸</button>
+        <button class="cat-btn" data-cat="funny">Funny 😂</button>
+        <button class="cat-btn" data-cat="romantic">Romantic 💕</button>
+        <button class="cat-btn" data-cat="deep">Deep 🌙</button>
+      </div>
+
+      <div class="card-flip-container">
+        <div class="flip-card" id="flip-card">
+          <div class="flip-card-inner" id="flip-inner">
+            <div class="flip-card-front">
+              <div class="card-back-design">
+                <div class="card-back-emoji">💖</div>
+                <div>Tap to Draw</div>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <div class="card-type" id="card-type">Truth</div>
+              <div class="card-text" id="card-text">Tap the card!</div>
+              <div class="card-cat" id="card-cat">Cute</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="draw-card">Draw Card 🎴</button>
+        <button class="btn btn-primary" id="complete-dare" style="display:none">Completed ✓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GUESS MY ANSWER ============ -->
+  <section id="guess-screen" class="screen">
+    <header class="screen-header glass">
+      <button class="icon-btn back-btn" data-back>←</button>
+      <h2>Guess My Answer</h2>
+      <div class="spacer"></div>
+    </header>
+
+    <div class="game-area">
+      <div class="card glass" id="guess-step1">
+        <p class="question-text" id="guess-question"></p>
+        <div class="step-label"><span id="guess-p1-name">Player 1</span>, answer secretly 🤫</div>
+        <textarea id="guess-p1-answer" placeholder="Your answer..." maxlength="100"></textarea>
+        <button class="btn btn-primary" id="guess-p1-submit">Hide Answer 🔒</button>
+      </div>
+
+      <div class="card glass" id="guess-step2" style="display:none">
+        <p class="question-text" id="guess-question2"></p>
+        <div class="step-label"><span id="guess-p2-name">Player 2</span>, your turn 🤫</div>
+        <textarea id="guess-p2-answer" placeholder="Your answer..." maxlength="100"></textarea>
+        <button class="btn btn-primary" id="guess-p2-submit">Compare ✨</button>
+      </div>
+
+      <div class="card glass" id="guess-step3" style="display:none">
+        <h3>How well did you match? 💞</h3>
+        <div class="result-block">
+          <div class="result-label" id="guess-r1-label">Player 1:</div>
+          <div class="result-text" id="guess-r1"></div>
+        </div>
+        <div class="result-block">
+          <div class="result-label" id="guess-r2-label">Player 2:</div>
+          <div class="result-text" id="guess-r2"></div>
+        </div>
+        <div class="match-result" id="guess-match"></div>
+        <div class="rewards-row" id="guess-rewards"></div>
+        <div class="action-row">
+          <button class="btn btn-secondary" id="guess-next">New Question 🔄</button>
+          <button class="btn btn-ghost" data-back>Done</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KINGDOM BUILDER ============ -->
+  <section id="kingdom-screen" class="screen">
+    <header class="screen-header glass">
+      <button class="icon-btn back-btn" data-back>←</button>
+      <h2>Kingdom Builder</h2>
+      <div class="coins-mini">🪙 <span id="kingdom-coins">0</span></div>
+    </header>
+
+    <div class="game-area">
+      <div class="kingdom-card glass big">
+        <div class="kingdom-scene big" id="kingdom-scene-big"></div>
+      </div>
+
+      <h3 class="section-title">Available Buildings</h3>
+      <div class="items-grid" id="kingdom-items">
+        <!-- Items rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOP ============ -->
+  <section id="shop-screen" class="screen">
+    <header class="screen-header glass">
+      <button class="icon-btn back-btn" data-back>←</button>
+      <h2>Shop</h2>
+      <div class="coins-mini">🪙 <span id="shop-coins">0</span></div>
+    </header>
+
+    <div class="game-area">
+      <h3 class="section-title">Themes 🎨</h3>
+      <div class="items-grid" id="shop-themes"></div>
+
+      <h3 class="section-title">Avatar Outfits 👗</h3>
+      <div class="items-grid" id="shop-outfits"></div>
+
+      <h3 class="section-title">Decorations ✨</h3>
+      <div class="items-grid" id="shop-decorations"></div>
+    </div>
+  </section>
+
+  <!-- ============ ACHIEVEMENTS ============ -->
+  <section id="achievements-screen" class="screen">
+    <header class="screen-header glass">
+      <button class="icon-btn back-btn" data-back>←</button>
+      <h2>Achievements</h2>
+      <div class="spacer"></div>
+    </header>
+
+    <div class="game-area">
+      <div class="achievements-grid" id="achievements-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="settings-screen" class="screen">
+    <header class="screen-header glass">
+      <button class="icon-btn back-btn" data-back>←</button>
+      <h2>Settings</h2>
+      <div class="spacer"></div>
+    </header>
+
+    <div class="game-area">
+      <div class="card glass">
+        <div class="setting-row">
+          <span>🌙 Dark Mode</span>
+          <label class="toggle">
+            <input type="checkbox" id="toggle-dark" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <span>🔊 Sound Effects</span>
+          <label class="toggle">
+            <input type="checkbox" id="toggle-sound" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card glass">
+        <h3>Edit Names</h3>
+        <div class="input-group">
+          <label>Couple Name</label>
+          <input type="text" id="edit-couple" maxlength="20" />
+        </div>
+        <div class="input-group">
+          <label>Player 1</label>
+          <input type="text" id="edit-p1" maxlength="15" />
+        </div>
+        <div class="input-group">
+          <label>Player 2</label>
+          <input type="text" id="edit-p2" maxlength="15" />
+        </div>
+        <button class="btn btn-primary" id="save-names">Save Names ✓</button>
+      </div>
+
+      <div class="card glass danger">
+        <h3>Reset Game</h3>
+        <p>This will delete all your progress, coins, hearts, and kingdom.</p>
+        <button class="btn btn-danger" id="reset-game">Reset Everything 🗑️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOAST / POPUP ============ -->
+  <div id="toast" class="toast"></div>
+
+  <div id="achievement-popup" class="achievement-popup">
+    <div class="ach-popup-inner glass">
+      <div class="ach-popup-emoji" id="ach-pop-emoji">🏆</div>
+      <div class="ach-popup-title">Achievement Unlocked!</div>
+      <div class="ach-popup-name" id="ach-pop-name"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
